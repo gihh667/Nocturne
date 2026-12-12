@@ -7,3 +7,4 @@ window.NOCTURNE_CONFIG = {
   supabaseUrl: 'https://stlhkmiekpkqukzpnocy.supabase.co',
   publishableKey: 'sb_publishable_jovko-ki4aJ-rqPmztm0BQ_D1xT4XHZ'
 };
+ 

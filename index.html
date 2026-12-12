@@ -10,6 +10,8 @@
   <link rel="stylesheet" href="./style.css">
   <link rel="icon" type="image/png" href="assets/mascote-navbar.png">
   <script src="./snow.js" defer></script>
+  <link rel="apple-touch-icon" href="./assets/mascote-navbar.png">
+  <link rel="stylesheet" href="./responsive-fixes.css">
 </head>
 <body>
   <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
@@ -65,7 +67,7 @@
 
     <section class="featured-section section-shell" id="destaques" aria-label="Obras em destaque">
       <div class="featured-track" id="featuredTrack" aria-live="polite">
-        <div class="featured-placeholder"><span>NOCTURNE</span><h2>Suas próximas leituras aparecem aqui.</h2><p>Cadastre uma obra no painel administrativo para começar.</p></div>
+        <div class="featured-placeholder"><span>NOCTURNE</span><h2>Suas próximas leituras aparecem aqui.</h2></div>
       </div>
       <div class="featured-controls" id="featuredControls" hidden>
         <button class="featured-arrow" id="featuredPrev" type="button" aria-label="Obra anterior"><i class="fa-solid fa-chevron-left"></i></button>
@@ -75,18 +77,19 @@
     </section>
 
     <section class="section-shell content-section" id="atualizadas">
-      <div class="section-title-row"><div><div class="eyebrow">ACOMPANHE AS NOVIDADES</div><h2>Atualizadas <span>hoje</span></h2></div><span class="section-caption" id="updatedCount">0 obras</span></div>
+      <div class="section-title-row"><div><div class="eyebrow">ACOMPANHE AS NOVIDADES</div><h2>Atualizadas <span>recentemente</span></h2></div><span class="section-caption" id="updatedCount">0 obras</span></div>
       <div class="work-grid" id="updatedGrid"></div>
-      <div class="empty-state" id="updatedEmpty"><span class="empty-icon"><i class="fa-regular fa-calendar-check"></i></span><h3>Nenhuma atualização por enquanto</h3><p>Quando uma obra for marcada como atualizada no painel, ela aparecerá aqui.</p></div>
+      <div class="empty-state" id="updatedEmpty"><span class="empty-icon"><i class="fa-regular fa-calendar-check"></i></span><h3>Nenhuma atualização por enquanto</h3></div>
     </section>
 
     <section class="section-shell content-section" id="adicionadas">
       <div class="section-title-row"><div><div class="eyebrow">CHEGARAM AGORA AO CATÁLOGO</div><h2>Adicionadas <span>recentemente</span></h2></div><span class="section-caption" id="newCount">0 obras</span></div>
       <div class="work-grid" id="newGrid"></div>
-      <div class="empty-state" id="newEmpty"><span class="empty-icon"><i class="fa-solid fa-sparkles"></i></span><h3>Seu catálogo começa aqui</h3><p>As obras que você cadastrar pela primeira vez vão aparecer nesta seção.</p><a class="text-button" href="./biblioteca.html">Ir para a biblioteca <i class="fa-solid fa-arrow-right"></i></a></div>
+      <div class="empty-state" id="newEmpty"><span class="empty-icon"><i class="fa-solid fa-sparkles"></i></span><h3>Seu catálogo começa aqui</h3><a class="text-button" href="./biblioteca.html">Ir para a biblioteca <i class="fa-solid fa-arrow-right"></i></a></div>
     </section>
   </main>
   <footer class="site-footer"><a class="footer-brand" href="./index.html">NOCTURNE</a><span>Seu espaço para organizar histórias e leituras.</span><a href="./biblioteca.html">Explorar biblioteca <i class="fa-solid fa-arrow-right"></i></a></footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="./config.js"></script><script src="./store.js"></script><script src="./catalog-cloud.js"></script><script src="./navigation.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script><script src="./app.js"></script>
-</body></html>
+  <script src="./config.js"></script><script src="./store.js"></script><script src="./navigation.js"></script><script src="./catalog-common.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script><script src="./app.js"></script>
+</body>
+</html>

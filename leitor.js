@@ -1,6 +1,5 @@
-(async () => {
+(() => {
   'use strict';
-  await (window.NocturneStore?.ready || Promise.resolve());
   const q = new URLSearchParams(location.search), workId = q.get('obra'), num = q.get('cap');
   const main = document.querySelector('main'), api = window.NocturneChapters;
   if (!workId || num === null || !main || !api) return;

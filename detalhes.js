@@ -1,5 +1,4 @@
-(async () => {
-  await (window.NocturneStore?.ready || Promise.resolve());
+(() => {
   const $ = selector => document.querySelector(selector);
   const state = window.NocturneStore.read();
   const id = new URLSearchParams(location.search).get('id');
@@ -19,7 +18,7 @@
   $('#detailsTitle').textContent = work.title;
   if (work.altTitle) { $('#detailsAltTitle').textContent = work.altTitle; $('#detailsAltTitle').hidden = false; }
   $('#detailsCover').innerHTML = work.cover ? `<img src="${work.cover}" alt="Capa de ${escapeHTML(work.title)}">` : '<div class="details-cover-placeholder"><i class="fa-solid fa-book-open"></i></div>';
-  $('#detailsBadges').innerHTML = [work.type, work.classification].filter(Boolean).map((value, i) => `<span class="details-badge ${i === 0 ? 'type' : ''}">${escapeHTML(value)}</span>`).join('') + `<span class="details-badge status">${work.status === 'completed' ? 'Concluída' : 'Em andamento'}</span>`;
+  $('#detailsBadges').innerHTML = [work.type, work.classification].filter(Boolean).map((value, i) => `<span class="details-badge ${i === 0 ? 'type' : ''}">${escapeHTML(value)}</span>`).join('') + `<span class="details-badge status">${work.status === 'completed' ? 'Concluída' : work.status === 'hiatus' ? 'Hiatus' : 'Em andamento'}</span>`;
 
   const metaFields = [
     ['author','metaAuthor'],['artist','metaArtist'],['year','metaYear'],['classification','metaClassification'],
@@ -31,7 +30,7 @@
     if (value) $( `#${id}`).textContent = value;
     else row.hidden = true;
   });
-  $('#metaStatus').textContent = work.status === 'completed' ? 'Concluída' : 'Em andamento';
+  $('#metaStatus').textContent = work.status === 'completed' ? 'Concluída' : work.status === 'hiatus' ? 'Hiatus' : 'Em andamento';
   $('#metaStatus').classList.add('status-value');
   if (work.type) $('#metaType').textContent = work.type;
   else document.querySelector('[data-field="type"]').hidden = true;
@@ -49,8 +48,7 @@
   }
 })();
 
-(async () => {
-  await (window.NocturneStore?.ready || Promise.resolve());
+(() => {
   const id = new URLSearchParams(location.search).get('id'), api = window.NocturneChapters, layout = document.querySelector('#detailsLayout');
   if (!id || !api || !layout || layout.hidden) return;
   const link = c => `./leitor.html?obra=${encodeURIComponent(id)}&cap=${encodeURIComponent(c.number)}`;

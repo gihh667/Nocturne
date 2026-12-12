@@ -27,7 +27,7 @@
       const genres = (work.genres || []).slice(0, 4).map(g => `<span>${ui.escapeHTML(g)}</span>`).join('');
       const synopsis = work.synopsis ? `<p>${ui.escapeHTML(work.synopsis)}</p>` : '';
       const chapter = work.latestChapter ? `<small class="featured-chapter">Capítulo ${ui.escapeHTML(work.latestChapter)}</small>` : '';
-      const status = work.status === 'completed' ? 'Concluída' : 'Em andamento';
+      const status = work.status === 'completed' ? 'Concluída' : work.status === 'hiatus' ? 'Hiatus' : 'Em andamento';
       return `<article class="featured-slide ${index === featuredIndex ? 'is-active' : ''}" data-slide="${index}" aria-hidden="${index !== featuredIndex}">
         ${cover}<div class="featured-shade"></div><div class="featured-copy"><span class="featured-status">${status}</span><div class="featured-tags">${genres}</div><h2>${ui.escapeHTML(work.title)}</h2>${synopsis}${chapter}<a class="featured-read" href="./detalhes.html?id=${encodeURIComponent(work.id)}"><i class="fa-solid fa-book-open"></i> Ver detalhes</a></div>
       </article>`;
@@ -60,10 +60,12 @@
 
   function render() {
     const works = store.read().works;
-    const today = store.todayKey();
-    const updated = works.filter(work => work.status !== 'completed' && store.dateKey(work.updatedAt) === today)
-      .sort((a, b) => new Date(b.updatedAt || 0) - new Date(a.updatedAt || 0));
-    const added = [...works].sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0)).slice(0, 8);
+    
+    // Exibe todo o catálogo nas seções de novidades, sem limitar a data ao dia atual
+    // ou ocultar obras antigas: cada obra atualizada/adicionada permanece acessível.
+    const updated = works.filter(work => work.updatedAt)
+      .sort((a, b) => new Date(b.updatedAt || b.createdAt || 0) - new Date(a.updatedAt || a.createdAt || 0));
+    const added = [...works].sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
     $('#updatedGrid').innerHTML = updated.map(ui.workCard).join('');
     $('#newGrid').innerHTML = added.map(ui.workCard).join('');
     $('#updatedCount').textContent = `${updated.length} ${updated.length === 1 ? 'obra' : 'obras'}`;
@@ -90,3 +92,21 @@
     gsap.utils.toArray('.content-section').forEach(section => gsap.from(section, { y: 22, opacity: 0, duration: .6, scrollTrigger: { trigger: section, start: 'top 90%' } }));
   }
 })();
+function criarFloco() {
+  const floco = document.createElement('div');
+  floco.className = 'floco-neve';
+  floco.textContent = '❄';
+  
+  floco.style.left = Math.random() * 100 + 'vw';
+  floco.style.fontSize = (Math.random() * 14 + 10) + 'px';
+  // A linha de opacity foi removida aqui para o fade do CSS funcionar
+  
+  const duracao = Math.random() * 4 + 4;
+  floco.style.animationDuration = duracao + 's';
+
+  document.body.appendChild(floco);
+  setTimeout(() => floco.remove(), duracao * 1000);
+}
+
+setInterval(criarFloco, 180);
+

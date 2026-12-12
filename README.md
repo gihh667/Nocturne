@@ -19,14 +19,16 @@
 - Login com Gmail e senha via Supabase Auth.
 - Ativação com código secreto via Edge Function `register-admin`, limitada a duas contas administrativas.
 - A função permite até duas contas `admin` e bloqueia a terceira ativação.
-- Gestão de obras, capas, gêneros e scans sincronizada pelo Supabase; edição com prévia; backup JSON.
-- Capítulos e páginas salvos em Supabase Database + Storage.
-- Na aba Capítulos, arraste imagens, PDFs, pastas, ZIPs ou CBZs para a área de envio; confira a ordem antes de publicar.
+- Gestão local de obras, capas, gêneros e scans; edição com prévia; backup JSON.
 
 ## Configurar o login Supabase
 Siga `SUPABASE-CONFIGURAR-ADM.md` na ordem indicada. Preencha `config.js` somente com Project URL e Publishable Key. Não coloque nenhuma chave secreta ou `ADMIN_SETUP_TOKEN` em arquivos do frontend.
 
-## Sincronização do catálogo
-O Supabase mantém o catálogo compartilhado (`nocturne_catalog`) e os arquivos de mídia no bucket público `nocturne-media`. O navegador mantém uma cópia local para abrir a interface rapidamente, mas o Supabase é a fonte compartilhada. Execute `supabase/catalogo-compartilhado.sql` no SQL Editor antes de usar a sincronização. Esse script também cria/configura a tabela de capítulos e o bucket de mídia.
+## Limitação desta fase
+Autenticação e papel de administradora já são verificados pelo Supabase. O catálogo ainda usa localStorage neste navegador; sincronização com todos os visitantes, Storage de capas e políticas RLS serão configurados em uma etapa posterior, antes da publicação.
 
-Se já existiam obras salvas somente neste navegador, entre como administradora e use o botão **Migrar catálogo deste navegador** no aviso de sincronização do painel. Depois disso, novas alterações serão enviadas automaticamente. O site público lê os mesmos dados do Supabase. Faça backups JSON regularmente.
+
+## Status e novidades
+O painel permite marcar obras como **Em andamento**, **Concluída** ou **Hiatus**. Ao salvar uma obra, a data de atualização é renovada e o Index atualiza automaticamente as seções de novidades. O Index lista todas as obras adicionadas e atualizadas, em ordem cronológica.
+
+**Importante:** o catálogo ainda é armazenado no `localStorage` do navegador. As obras não são automaticamente compartilhadas com visitantes ou outros dispositivos; isso exige concluir a migração do catálogo para o Supabase.

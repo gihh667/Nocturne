@@ -1,21 +1,11 @@
 NOCTURNE — LEIA ANTES
+1) Abra a pasta Nocturne pelo VS Code.
+2) Configure config.js com a Publishable Key do Supabase (sb_publishable_...) e confira o Project URL.
+3) Siga SUPABASE-CONFIGURAR-ADM.md para publicar register-admin e criar o secret ADMIN_SETUP_TOKEN.
+4) Abra admin.html pelo Live Server e faça a ativação inicial.
+NUNCA coloque sb_secret, service_role, senha do banco ou ADMIN_SETUP_TOKEN em arquivos do site.
+O catálogo ainda fica local neste navegador; sincronização do catálogo será a próxima etapa.
 
-1) Extraia o ZIP e abra a pasta Nocturne no VS Code.
-2) O config.js já contém o Project URL e a Publishable Key públicos do projeto.
-   Nunca coloque sb_secret, service_role, senha do banco ou ADMIN_SETUP_TOKEN nesse arquivo.
-3) Siga SUPABASE-CONFIGURAR-ADM.md para conferir/publicar register-admin e criar
-   o secret ADMIN_SETUP_TOKEN (se ainda não tiver feito isso).
-4) A função register-admin deve estar com “Verify JWT with legacy secret” OFF.
-5) Antes de usar o catálogo compartilhado, execute uma vez no Supabase SQL Editor
-   o arquivo supabase/catalogo-compartilhado.sql. Ele cria/configura o catálogo,
-   os capítulos, as políticas de acesso e o bucket de mídia. Não execute também
-   supabase/capitulos.sql; esse é um script anterior e redundante.
-6) Abra admin.html pelo Live Server e entre com sua conta administrativa.
-7) Se já havia obras salvas neste navegador, use “Migrar catálogo deste navegador”
-   e aguarde a mensagem de sucesso.
-8) Na aba Capítulos, arraste imagens, PDFs, pastas, ZIPs ou CBZs para a área de envio.
-   Confira a ordem das páginas e clique em Publicar capítulo.
-9) Depois que as duas contas administrativas forem criadas, remova ADMIN_SETUP_TOKEN
-   de Edge Function Secrets para encerrar a ativação inicial.
-
-Exporte backups regularmente. Não compartilhe senhas nem códigos secretos.
+5) CAPÍTULOS: no Supabase, abra SQL Editor, cole o conteúdo de supabase/capitulos.sql e clique em Run (cria a tabela e o bucket de imagens).
+6) Em Edge Functions → register-admin → Settings, desligue 'Verify JWT with legacy secret' e salve (o login usa a Publishable Key).
+7) No painel, use a aba Capítulos para escolher a obra e enviar as páginas.

@@ -47,7 +47,7 @@
     previewText('livePreviewTitle', title, 'Título da obra');
     previewText('livePreviewAlt', alt, 'O título alternativo aparecerá aqui.');
     previewText('livePreviewType', type, 'Tipo não informado');
-    previewText('livePreviewStatus', status === 'completed' ? 'Concluída' : 'Em andamento');
+    previewText('livePreviewStatus', status === 'completed' ? 'Concluída' : status === 'hiatus' ? 'Hiatus' : 'Em andamento');
     previewText('livePreviewClassification', classification, 'Classificação não informada');
     previewText('livePreviewAuthor', author);
     previewText('livePreviewArtist', artist);
@@ -125,7 +125,7 @@
     }).sort((a, b) => new Date(b.updatedAt || b.createdAt || 0) - new Date(a.updatedAt || a.createdAt || 0));
     $('#adminWorkList').innerHTML = list.map(work => `<article class="admin-work-item">
       <div class="admin-work-cover">${work.cover ? `<img src="${escapeHTML(work.cover)}" alt="Capa de ${escapeHTML(work.title)}" loading="lazy">` : '<i class="fa-solid fa-book-open"></i>'}</div>
-      <div class="admin-work-info"><strong>${escapeHTML(work.title)}</strong>${work.altTitle ? `<span>${escapeHTML(work.altTitle)}</span>` : ''}<small>${work.status === 'completed' ? 'Concluída' : 'Em andamento'}${work.type ? ` · ${escapeHTML(work.type)}` : ''}${work.scan ? ` · ${escapeHTML(work.scan)}` : ''}${work.latestChapter ? ` · Cap. ${escapeHTML(work.latestChapter)}` : ''}</small></div>
+      <div class="admin-work-info"><strong>${escapeHTML(work.title)}</strong>${work.altTitle ? `<span>${escapeHTML(work.altTitle)}</span>` : ''}<small>${work.status === 'completed' ? 'Concluída' : work.status === 'hiatus' ? 'Hiatus' : 'Em andamento'}${work.type ? ` · ${escapeHTML(work.type)}` : ''}${work.scan ? ` · ${escapeHTML(work.scan)}` : ''}${work.latestChapter ? ` · Cap. ${escapeHTML(work.latestChapter)}` : ''}</small></div>
       <div class="admin-work-date">Atualizada<br><strong>${escapeHTML(store.formatDate(work.updatedAt))}</strong></div>
       <div class="admin-work-actions"><button type="button" class="icon-button edit-work" data-edit-work="${escapeHTML(work.id)}" title="Editar obra" aria-label="Editar ${escapeHTML(work.title)}"><i class="fa-solid fa-pen"></i></button><button type="button" class="icon-button delete-icon" data-delete-work="${escapeHTML(work.id)}" title="Excluir obra" aria-label="Excluir ${escapeHTML(work.title)}"><i class="fa-regular fa-trash-can"></i></button></div>
     </article>`).join('');
@@ -152,7 +152,7 @@
     $('#scanManagerCount').textContent = `${scans.length} ${scans.length === 1 ? 'scan' : 'scans'}`;
     $('#scanManagerList').innerHTML = scans.map(scan => {
       const usage = state.works.filter(w => w.scan === scan).length;
-      return `<article class="genre-manager-item"><span class="genre-manager-icon">${state.scanLogos?.[scan] ? `<img class="scan-logo-thumb" src="${escapeHTML(state.scanLogos[scan])}" alt="">` : '<i class="fa-solid fa-people-group"></i>'}</span><div><strong>${escapeHTML(scan)}</strong><small>${usage} ${usage === 1 ? 'obra associada' : 'obras associadas'}</small></div><div class="genre-manager-actions"><button type="button" class="icon-button" data-logo-scan="${escapeHTML(scan)}" title="Alterar foto da scan" aria-label="Alterar foto de ${escapeHTML(scan)}"><i class="fa-regular fa-image"></i></button><button type="button" class="icon-button" data-rename-scan="${escapeHTML(scan)}" title="Renomear" aria-label="Renomear ${escapeHTML(scan)}"><i class="fa-solid fa-pen"></i></button><button type="button" class="icon-button delete-icon" data-remove-scan="${escapeHTML(scan)}" title="Excluir" aria-label="Excluir ${escapeHTML(scan)}"><i class="fa-regular fa-trash-can"></i></button></div></article>`;
+      return `<article class="genre-manager-item"><span class="genre-manager-icon"><i class="fa-solid fa-people-group"></i></span><div><strong>${escapeHTML(scan)}</strong><small>${usage} ${usage === 1 ? 'obra associada' : 'obras associadas'}</small></div><div class="genre-manager-actions"><button type="button" class="icon-button" data-rename-scan="${escapeHTML(scan)}" title="Renomear" aria-label="Renomear ${escapeHTML(scan)}"><i class="fa-solid fa-pen"></i></button><button type="button" class="icon-button delete-icon" data-remove-scan="${escapeHTML(scan)}" title="Excluir" aria-label="Excluir ${escapeHTML(scan)}"><i class="fa-regular fa-trash-can"></i></button></div></article>`;
     }).join('');
     $('#scanManagerEmpty').hidden = scans.length > 0;
     $('#adminScanFilter').innerHTML = '<option value="all">Todas</option>' + scans.map(scan => `<option value="${escapeHTML(scan)}">${escapeHTML(scan)}</option>`).join('');
@@ -160,7 +160,6 @@
     renderScanSelect($('#workScan').value);
     $$('[data-rename-scan]').forEach(button => button.addEventListener('click', () => renameScan(button.dataset.renameScan)));
     $$('[data-remove-scan]').forEach(button => button.addEventListener('click', () => deleteScan(button.dataset.removeScan)));
-    $$('[data-logo-scan]').forEach(button => button.addEventListener('click', () => { logoTarget = button.dataset.logoScan; logoPicker.click(); }));
   }
   let selectedScanFilter = 'all';
   function renderAll() { renderStats(); renderGenres(); renderScans(); renderWorkList(); }
@@ -210,7 +209,6 @@
     if (!confirm(`Excluir a scan “${name}”? As obras associadas ficarão sem scan.`)) return;
     const state = data();
     state.scans = state.scans.filter(s => s !== name);
-    if (state.scanLogos) delete state.scanLogos[name];
     state.works = state.works.map(w => ({ ...w, scan: w.scan === name ? '' : w.scan }));
     if (save(state)) { renderAll(); toastMessage('Scan excluída.'); }
   }
@@ -243,7 +241,6 @@
     } else {
       if (state.scans.some(name => name.toLocaleLowerCase('pt-BR') === clean.toLocaleLowerCase('pt-BR') && name !== oldName)) return toastMessage('Essa scan já existe.', 'error');
       state.scans = state.scans.map(name => name === oldName ? clean : name);
-      if (state.scanLogos?.[oldName]) { state.scanLogos[clean] = state.scanLogos[oldName]; delete state.scanLogos[oldName]; }
       state.works = state.works.map(work => ({ ...work, scan: work.scan === oldName ? clean : work.scan }));
       if (selectedScanFilter === oldName) selectedScanFilter = clean;
     }
@@ -283,47 +280,6 @@
     return canvas.toDataURL('image/jpeg', .76);
   }
 
-  // ---- Arrastar e soltar + foto da scan
-  let scanLogoData = '', logoTarget = '';
-  const logoPicker = Object.assign(document.createElement('input'), { type: 'file', accept: 'image/*', hidden: true });
-  document.body.append(logoPicker);
-  async function logoToDataURL(file) {
-    if (!file || !file.type.startsWith('image/')) throw new Error('Escolha um arquivo de imagem válido.');
-    const url = URL.createObjectURL(file);
-    const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('Imagem inválida ou formato não suportado.')); i.src = url; });
-    const size = 192, side = Math.min(img.width, img.height), canvas = document.createElement('canvas');
-    canvas.width = canvas.height = size;
-    canvas.getContext('2d').drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, size, size);
-    URL.revokeObjectURL(url);
-    return canvas.toDataURL('image/webp', .85);
-  }
-  function setScanLogoPreview(src) { $('#scanLogoPreview').innerHTML = src ? `<img src="${escapeHTML(src)}" alt="Prévia da foto da scan">` : '<i class="fa-regular fa-image"></i>'; }
-  const dropOn = (el, onFiles) => {
-    ['dragenter', 'dragover'].forEach(t => el.addEventListener(t, e => { e.preventDefault(); el.classList.add('is-dragging'); }));
-    ['dragleave', 'drop'].forEach(t => el.addEventListener(t, e => { e.preventDefault(); el.classList.remove('is-dragging'); }));
-    el.addEventListener('drop', e => { const files = [...(e.dataTransfer?.files || [])]; if (files.length) onFiles(files); });
-  };
-  window.NocturneDrop = dropOn;
-  ['dragover', 'drop'].forEach(t => window.addEventListener(t, e => e.preventDefault()));
-  async function pickScanLogo(file) {
-    try { scanLogoData = await logoToDataURL(file); setScanLogoPreview(scanLogoData); }
-    catch (error) { toastMessage(error.message, 'error'); }
-  }
-  $('#scanLogoInput').addEventListener('change', e => { if (e.target.files[0]) pickScanLogo(e.target.files[0]); e.target.value = ''; });
-  dropOn($('#scanLogoDrop'), files => pickScanLogo(files[0]));
-  logoPicker.addEventListener('change', async () => {
-    const file = logoPicker.files[0]; logoPicker.value = '';
-    if (!file || !logoTarget) return;
-    try {
-      const state = data(); state.scanLogos = { ...(state.scanLogos || {}), [logoTarget]: await logoToDataURL(file) };
-      if (save(state)) { renderAll(); toastMessage('Foto da scan atualizada.'); }
-    } catch (error) { toastMessage(error.message, 'error'); }
-  });
-  dropOn($('.cover-upload-area'), files => {
-    const dt = new DataTransfer(); dt.items.add(files[0]);
-    $('#workCover').files = dt.files; $('#workCover').dispatchEvent(new Event('change'));
-  });
-
   $('#newWorkButton').addEventListener('click', () => { resetWorkForm(); showWorkForm(); });
   $('#closeFormButton').addEventListener('click', resetWorkForm);
   $('#cancelWorkButton').addEventListener('click', resetWorkForm);
@@ -359,7 +315,7 @@
       scan: $('#workScan').value.trim(), releaseInfo: $('#workReleaseInfo').value.trim(),
       latestChapter, synopsis: $('#workSynopsis').value.trim(), genres,
       cover: coverData || existing?.cover || '', createdAt: existing?.createdAt || now,
-      updatedAt: (!existing || $('#markUpdatedToday').checked || latestChapter !== (existing.latestChapter || '') || $('#workStatus').value !== (existing.status || 'ongoing')) ? now : (existing.updatedAt || now)
+      updatedAt: now
     };
     if (existing) state.works = state.works.map(item => item.id === id ? work : item);
     else state.works.unshift(work);
@@ -381,8 +337,7 @@
     const state = data();
     if (state.scans.some(s => s.toLocaleLowerCase('pt-BR') === name.toLocaleLowerCase('pt-BR'))) return toastMessage('Essa scan já está cadastrada.', 'error');
     state.scans.push(name);
-    if (scanLogoData) state.scanLogos = { ...(state.scanLogos || {}), [name]: scanLogoData };
-    if (save(state)) { $('#scanName').value = ''; scanLogoData = ''; setScanLogoPreview(''); renderAll(); toastMessage('Scan adicionada.'); }
+    if (save(state)) { $('#scanName').value = ''; renderAll(); toastMessage('Scan adicionada.'); }
   });
 
   function activateTab(name) {

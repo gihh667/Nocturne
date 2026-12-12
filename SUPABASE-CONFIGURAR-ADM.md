@@ -1,6 +1,6 @@
 # Nocturne — configurar login administrativo com Supabase
 
-Este pacote usa Supabase Auth para o login e uma Edge Function para permitir **a ativação de até duas contas administradoras**. O catálogo (obras, capas, gêneros e scans) é sincronizado pelo Supabase; o navegador mantém apenas uma cópia local para acelerar a interface.
+Este pacote usa Supabase Auth para o login e uma Edge Function para permitir **a ativação de até duas contas administradoras**. O catálogo (obras, capas, gêneros e scans) ainda permanece no armazenamento local do navegador nesta etapa; a sincronização do catálogo será feita depois.
 
 ## 1. Configurar o Project URL e a Publishable Key
 
@@ -54,23 +54,6 @@ No Supabase Dashboard, abra **Authentication → Settings / Sign In / User Signu
 - Depois, a aba de ativação fica oculta neste navegador e a função recusa novos administradores também em outros navegadores.
 - Faça logout e teste o login novamente.
 
-## 7. Conectar o catálogo compartilhado (obras, capas, gêneros e scans)
+## Importante sobre o estágio atual
 
-1. No Supabase, abra **SQL Editor → New query**.
-2. Abra o arquivo `supabase/catalogo-compartilhado.sql`, copie todo o conteúdo e execute com **Run**. Execute esse script uma única vez. Não é necessário executar também `supabase/capitulos.sql`, que é uma versão anterior: o script atual já cria/configura a tabela `chapters` e o bucket `nocturne-media`.
-3. O script cria as tabelas `nocturne_catalog` e `chapters`, libera leitura pública do catálogo e dos capítulos, restringe gravações a contas com `app_metadata.role = admin`, prepara o bucket `nocturne-media` e habilita Realtime para o catálogo.
-4. Atualize o projeto no VS Code usando os arquivos deste pacote. O `config.js` deve continuar contendo somente Project URL e Publishable Key.
-5. Entre no `admin.html`. O aviso no rodapé informa o estado da conexão. Se já havia obras salvas neste navegador, use **Migrar catálogo deste navegador** uma vez. Aguarde a mensagem de sucesso.
-6. Depois da migração, os novos cadastros/edições são sincronizados automaticamente. A outra administradora e as páginas públicas usam os mesmos dados.
-
-As capas e logos antigos em formato local são enviados ao bucket durante a migração. As novas capas e os scans também ficam no Storage. O bucket é público para que o site possa exibir imagens e páginas sem login; as políticas RLS restringem o envio e a remoção às contas administradoras.
-
-## 8. Testar a sincronização
-
-- Entre no painel e confirme que o aviso informa que o catálogo foi sincronizado.
-- Cadastre uma obra de teste e aguarde a mensagem de sincronização.
-- Abra o site público em outra aba e atualize: a obra deve aparecer.
-- Entre com o segundo administrador em outro navegador/dispositivo: o mesmo catálogo deve aparecer. Mudanças em tempo real dependem de Realtime; ao voltar à aba, o Nocturne também atualiza os dados.
-- Na aba **Capítulos**, arraste arquivos de imagem, PDFs, uma pasta ou um ZIP para a área tracejada. O Nocturne mostra a prévia e organiza os nomes em ordem natural (por exemplo, 001, 002, 010). Clique em **Publicar capítulo** para enviar as páginas ao Storage e registrar o capítulo no banco.
-
-Se o catálogo antigo ainda estiver no navegador e a tabela na nuvem já tiver dados, a versão da nuvem é tratada como a versão compartilhada oficial. Exporte um backup antes de qualquer migração quando houver dados importantes em mais de um navegador.
+O login e a autorização da conta administradora passam pelo Supabase. Mas o painel ainda grava obras, capas, gêneros e scans localmente no navegador (`localStorage`). Os dados ainda não são compartilhados entre dispositivos/visitantes e as operações de catálogo ainda não usam RLS/Storage. Isso é a próxima integração, antes de publicar o site.
