@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#100b1b">
+  <meta name="description" content="Nocturne — biblioteca de manhwas, mangás e novels organizada por você.">
+  <title>Biblioteca — Nocturne</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="directory-body">
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="site-header site-header-v2">
+  <a class="brand" href="./index.html" aria-label="Nocturne - início">
+    <img src="./assets/mascote-navbar.png" alt="" class="brand-cat">
+    <span class="brand-word"><span class="brand-first">n</span>octurne</span>
+  </a>
+  <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
+    <a class="nav-link " href="./index.html">Início</a>
+    <a class="nav-link active" href="./biblioteca.html">Biblioteca</a>
+    <a class="nav-link " href="./scans.html">Scans</a>
+    <a class="nav-link " href="./concluidas.html">Concluídas</a>
+    <button class="nav-link nav-menu-button" id="genresToggle" type="button" aria-expanded="false" aria-controls="genreMega" aria-haspopup="true">Gêneros <i class="fa-solid fa-chevron-down"></i></button>
+  </nav>
+  <div class="header-actions">
+    <label class="header-search"><i class="fa-solid fa-magnifying-glass"></i><input id="globalSearchInput" type="search" placeholder="Buscar obra..." autocomplete="off" aria-label="Buscar obras"><kbd>↵</kbd></label>
+  </div>
+</header>
+<div class="genre-mega-overlay" id="genreMega" hidden>
+  <div class="genre-mega-panel" role="dialog" aria-label="Navegar por gêneros">
+    <section class="mega-browse">
+      <h2>NAVEGAR</h2>
+      <a href="./biblioteca.html">Todas as obras</a>
+      <a href="./index.html#atualizadas">Últimas atualizações</a>
+      <a href="./index.html#adicionadas">Adicionadas recentemente</a>
+      <a href="./scans.html">Scans</a>
+      <a href="./concluidas.html">Concluídas</a>
+    </section>
+    <section class="mega-categories">
+      <div class="mega-heading"><h2>GÊNEROS</h2><button type="button" id="closeGenres" aria-label="Fechar gêneros"><i class="fa-solid fa-xmark"></i></button></div>
+      <div class="mega-genre-grid" id="megaGenreGrid"></div>
+      <p class="mega-empty" id="megaGenreEmpty" hidden>Os gêneros que você cadastrar no painel aparecerão aqui.</p>
+    </section>
+  </div>
+</div>
+  <main class="directory-main section-shell">
+    <div class="directory-breadcrumb"><a href="./index.html">Início</a><i class="fa-solid fa-chevron-right"></i><span>Biblioteca</span></div>
+    <section class="directory-heading"><div class="eyebrow"><span></span> CATÁLOGO COMPLETO</div><h1>Sua <em>biblioteca.</em></h1><p>Todas as obras publicadas no Nocturne. Filtre por gênero ou status, ou organize a lista do seu jeito.</p></section>
+    <section class="directory-controls" aria-label="Filtros da biblioteca">
+      <label class="directory-search"><i class="fa-solid fa-magnifying-glass"></i><input id="librarySearch" type="search" placeholder="Buscar título ou gênero..."></label>
+      <label class="select-control"><span>Ordem</span><select id="sortSelect"><option value="recent">Mais recentes</option><option value="updated">Atualizadas recentemente</option><option value="az">A–Z</option><option value="za">Z–A</option><option value="completed">Concluídas</option></select></label>
+      <label class="select-control"><span>Status</span><select id="statusFilter"><option value="all">Todos</option><option value="ongoing">Em andamento</option><option value="completed">Concluídas</option></select></label>
+    </section>
+    <section class="directory-genre-section"><div class="directory-subheading"><h2>Gêneros</h2><button class="clear-filters" id="clearGenre">Limpar filtro</button></div><div class="filter-chip-list" id="libraryGenres"></div><p class="muted-empty" id="libraryGenreEmpty" hidden>Os gêneros cadastrados no painel aparecerão aqui.</p></section>
+    <section class="directory-results"><div class="directory-results-heading"><h2>Obras <span id="libraryCount">0</span></h2><span id="librarySortLabel">Mais recentes</span></div><div class="work-grid" id="libraryGrid"></div><div class="empty-state" id="libraryEmpty"><span class="empty-icon"><i class="fa-regular fa-folder-open"></i></span><h3 id="libraryEmptyTitle">Nenhuma obra cadastrada</h3><p id="libraryEmptyText">As obras adicionadas pelo painel aparecerão nesta biblioteca.</p></div></section>
+  </main>
+  <footer class="site-footer"><a class="footer-brand" href="./index.html">NOCTURNE</a><span>Seu espaço para organizar histórias e leituras.</span><a href="./biblioteca.html">Explorar biblioteca <i class="fa-solid fa-arrow-right"></i></a></footer><div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./config.js"></script><script src="./store.js"></script><script src="./catalog-cloud.js"></script><script src="./navigation.js"></script><script src="./catalog-common.js"></script><script src="./biblioteca.js"></script>
+</body></html>

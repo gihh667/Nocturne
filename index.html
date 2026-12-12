@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#100b1b">
+  <meta name="description" content="Nocturne — biblioteca de manhwas, mangás e novels organizada por você.">
+  <title>Início — Nocturne</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="site-header site-header-v2">
+  <a class="brand" href="./index.html" aria-label="Nocturne - início">
+    <img src="./assets/mascote-navbar.png" alt="" class="brand-cat">
+    <span class="brand-word"><span class="brand-first">n</span>octurne</span>
+  </a>
+  <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
+    <a class="nav-link active" href="./index.html">Início</a>
+    <a class="nav-link " href="./biblioteca.html">Biblioteca</a>
+    <a class="nav-link " href="./scans.html">Scans</a>
+    <a class="nav-link " href="./concluidas.html">Concluídas</a>
+    <button class="nav-link nav-menu-button" id="genresToggle" type="button" aria-expanded="false" aria-controls="genreMega" aria-haspopup="true">Gêneros <i class="fa-solid fa-chevron-down"></i></button>
+  </nav>
+  <div class="header-actions">
+    <label class="header-search"><i class="fa-solid fa-magnifying-glass"></i><input id="globalSearchInput" type="search" placeholder="Buscar obra..." autocomplete="off" aria-label="Buscar obras"><kbd>↵</kbd></label>
+  </div>
+</header>
+<div class="genre-mega-overlay" id="genreMega" hidden>
+  <div class="genre-mega-panel" role="dialog" aria-label="Navegar por gêneros">
+    <section class="mega-browse">
+      <h2>NAVEGAR</h2>
+      <a href="./biblioteca.html">Todas as obras</a>
+      <a href="./index.html#atualizadas">Últimas atualizações</a>
+      <a href="./index.html#adicionadas">Adicionadas recentemente</a>
+      <a href="./scans.html">Scans</a>
+      <a href="./concluidas.html">Concluídas</a>
+    </section>
+    <section class="mega-categories">
+      <div class="mega-heading"><h2>GÊNEROS</h2><button type="button" id="closeGenres" aria-label="Fechar gêneros"><i class="fa-solid fa-xmark"></i></button></div>
+      <div class="mega-genre-grid" id="megaGenreGrid"></div>
+      <p class="mega-empty" id="megaGenreEmpty" hidden>Os gêneros que você cadastrar no painel aparecerão aqui.</p>
+    </section>
+  </div>
+</div>
+  <main id="inicio">
+    <section class="welcome section-shell">
+      <div class="welcome-copy">
+        <div class="eyebrow"><span></span> SUA BIBLIOTECA, DO SEU JEITO</div>
+        <h1>Um lugar para<br><em>suas próximas leituras.</em></h1>
+        <p>Confira as obras que receberam atualização, veja o que acabou de entrar no catálogo e descubra suas próximas leituras.</p>
+        <a class="button button-primary" href="./biblioteca.html">Explorar biblioteca <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="welcome-art" aria-hidden="true">
+        <div class="art-ring ring-one"></div><div class="art-ring ring-two"></div><div class="art-glow"></div>
+        <img src="./assets/mascote-navbar.png" alt="" class="welcome-cat">
+        <span class="art-spark spark-one">✦</span><span class="art-spark spark-two">✧</span>
+        <div class="art-label"><i class="fa-solid fa-book-open"></i> seu cantinho de leitura</div>
+      </div>
+    </section>
+
+    <section class="featured-section section-shell" id="destaques" aria-label="Obras em destaque">
+      <div class="featured-track" id="featuredTrack" aria-live="polite">
+        <div class="featured-placeholder"><span>NOCTURNE</span><h2>Suas próximas leituras aparecem aqui.</h2><p>Cadastre uma obra no painel administrativo para começar.</p></div>
+      </div>
+      <div class="featured-controls" id="featuredControls" hidden>
+        <button class="featured-arrow" id="featuredPrev" type="button" aria-label="Obra anterior"><i class="fa-solid fa-chevron-left"></i></button>
+        <div class="featured-dots" id="featuredDots" aria-label="Selecionar destaque"></div>
+        <button class="featured-arrow" id="featuredNext" type="button" aria-label="Próxima obra"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+    </section>
+
+    <section class="section-shell content-section" id="atualizadas">
+      <div class="section-title-row"><div><div class="eyebrow">ACOMPANHE AS NOVIDADES</div><h2>Atualizadas <span>hoje</span></h2></div><span class="section-caption" id="updatedCount">0 obras</span></div>
+      <div class="work-grid" id="updatedGrid"></div>
+      <div class="empty-state" id="updatedEmpty"><span class="empty-icon"><i class="fa-regular fa-calendar-check"></i></span><h3>Nenhuma atualização por enquanto</h3><p>Quando uma obra for marcada como atualizada no painel, ela aparecerá aqui.</p></div>
+    </section>
+
+    <section class="section-shell content-section" id="adicionadas">
+      <div class="section-title-row"><div><div class="eyebrow">CHEGARAM AGORA AO CATÁLOGO</div><h2>Adicionadas <span>recentemente</span></h2></div><span class="section-caption" id="newCount">0 obras</span></div>
+      <div class="work-grid" id="newGrid"></div>
+      <div class="empty-state" id="newEmpty"><span class="empty-icon"><i class="fa-solid fa-sparkles"></i></span><h3>Seu catálogo começa aqui</h3><p>As obras que você cadastrar pela primeira vez vão aparecer nesta seção.</p><a class="text-button" href="./biblioteca.html">Ir para a biblioteca <i class="fa-solid fa-arrow-right"></i></a></div>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="footer-brand" href="./index.html">NOCTURNE</a><span>Seu espaço para organizar histórias e leituras.</span><a href="./biblioteca.html">Explorar biblioteca <i class="fa-solid fa-arrow-right"></i></a></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./config.js"></script><script src="./store.js"></script><script src="./catalog-cloud.js"></script><script src="./navigation.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script><script src="./app.js"></script>
+</body></html>

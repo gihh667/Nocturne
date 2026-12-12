@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#100b1b">
+  <title>Detalhes da obra — Nocturne</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./detalhes.css">
+
+</head>
+<body class="details-body">
+  <header class="site-header site-header-v2">
+  <a class="brand" href="./index.html" aria-label="Nocturne - início">
+    <img src="./assets/mascote-navbar.png" alt="" class="brand-cat">
+    <span class="brand-word"><span class="brand-first">n</span>octurne</span>
+  </a>
+  <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
+    <a class="nav-link " href="./index.html">Início</a>
+    <a class="nav-link " href="./biblioteca.html">Biblioteca</a>
+    <a class="nav-link " href="./scans.html">Scans</a>
+    <a class="nav-link " href="./concluidas.html">Concluídas</a>
+    <button class="nav-link nav-menu-button" id="genresToggle" type="button" aria-expanded="false" aria-controls="genreMega" aria-haspopup="true">Gêneros <i class="fa-solid fa-chevron-down"></i></button>
+  </nav>
+  <div class="header-actions">
+    <label class="header-search"><i class="fa-solid fa-magnifying-glass"></i><input id="globalSearchInput" type="search" placeholder="Buscar obra..." autocomplete="off" aria-label="Buscar obras"><kbd>↵</kbd></label>
+  </div>
+</header>
+<div class="genre-mega-overlay" id="genreMega" hidden>
+  <div class="genre-mega-panel" role="dialog" aria-label="Navegar por gêneros">
+    <section class="mega-browse">
+      <h2>NAVEGAR</h2>
+      <a href="./biblioteca.html">Todas as obras</a>
+      <a href="./index.html#atualizadas">Últimas atualizações</a>
+      <a href="./index.html#adicionadas">Adicionadas recentemente</a>
+      <a href="./scans.html">Scans</a>
+      <a href="./concluidas.html">Concluídas</a>
+    </section>
+    <section class="mega-categories">
+      <div class="mega-heading"><h2>GÊNEROS</h2><button type="button" id="closeGenres" aria-label="Fechar gêneros"><i class="fa-solid fa-xmark"></i></button></div>
+      <div class="mega-genre-grid" id="megaGenreGrid"></div>
+      <p class="mega-empty" id="megaGenreEmpty" hidden>Os gêneros que você cadastrar no painel aparecerão aqui.</p>
+    </section>
+  </div>
+</div>
+  <main class="details-main section-shell">
+    <div class="breadcrumbs"><a href="./index.html">Início</a><i class="fa-solid fa-chevron-right"></i><a href="./index.html#adicionadas">Biblioteca</a><i class="fa-solid fa-chevron-right"></i><span id="breadcrumbTitle">Obra</span></div>
+    <section class="details-layout" id="detailsLayout" hidden>
+      <aside class="details-cover-column">
+        <div class="details-cover" id="detailsCover"></div>
+        <div class="details-actions"><button class="button button-primary" id="readLatestButton" disabled><i class="fa-solid fa-book-open"></i> Leitura não cadastrada</button><button class="button button-outline" id="readFirstButton" disabled><i class="fa-solid fa-bookmark"></i> Capítulos indisponíveis</button><a class="back-link" href="./index.html"><i class="fa-solid fa-arrow-left"></i> Voltar à biblioteca</a></div>
+      </aside>
+      <div class="details-content">
+        <div class="details-topline" id="detailsBadges"></div>
+        <h1 id="detailsTitle"></h1>
+        <p class="details-alt-title" id="detailsAltTitle" hidden></p>
+        <section class="metadata-panel" id="metadataPanel">
+          <div class="metadata-item" data-field="author"><span>AUTOR(ES)</span><strong id="metaAuthor"></strong></div>
+          <div class="metadata-item" data-field="artist"><span>ARTISTA(S)</span><strong id="metaArtist"></strong></div>
+          <div class="metadata-item" data-field="year"><span>LANÇAMENTO</span><strong id="metaYear"></strong></div>
+          <div class="metadata-item" data-field="classification"><span>CLASSIFICAÇÃO</span><strong id="metaClassification"></strong></div>
+          <div class="metadata-item" data-field="status"><span>STATUS</span><strong id="metaStatus"></strong></div>
+          <div class="metadata-item" data-field="type"><span>TIPO</span><strong id="metaType"></strong></div>
+          <div class="metadata-item" data-field="scan"><span>SCAN / EQUIPE</span><strong id="metaScan"></strong></div>
+          <div class="metadata-item" data-field="releaseInfo"><span>INFORMAÇÃO</span><strong id="metaReleaseInfo"></strong></div>
+        </section>
+        <div class="details-genres" id="detailsGenres" hidden><span>Gêneros:</span><div id="genreTags"></div></div>
+        <section class="synopsis-panel" id="synopsisPanel" hidden><div class="panel-small-title">Sinopse</div><p id="detailsSynopsis"></p></section>
+        <div class="update-notice"><i class="fa-regular fa-clock"></i><span>Última atualização registrada: <strong id="updatedAt"></strong></span></div>
+        <section class="chapters-panel">
+          <div class="chapters-heading"><div><div class="eyebrow">ACOMPANHE A LEITURA</div><h2>Capítulos</h2></div><span class="chapter-count">0 capítulos cadastrados</span></div>
+          <div class="chapters-empty"><span><i class="fa-solid fa-book-open"></i></span><div><strong>Os capítulos ainda não foram adicionados</strong><p>Esta página mostra os detalhes cadastrados por você. O gerenciamento de arquivos de capítulos será uma etapa separada.</p></div></div>
+        </section>
+      </div>
+    </section>
+    <section class="details-not-found" id="detailsNotFound" hidden><i class="fa-regular fa-face-frown"></i><h1>Obra não encontrada</h1><p>Ela pode ter sido removida do catálogo.</p><a class="button button-primary" href="./index.html">Voltar para o início</a></section>
+  </main>
+  <footer class="site-footer"><a class="footer-brand" href="./index.html">NOCTURNE</a><span>Seu espaço para organizar histórias e leituras.</span><a href="./biblioteca.html">Explorar biblioteca <i class="fa-solid fa-arrow-right"></i></a></footer>
+  <script src="./config.js"></script><script src="./store.js"></script><script src="./catalog-cloud.js"></script><script src="./navigation.js"></script><script src="./chapters.js"></script><script src="./detalhes.js"></script>
+</body>
+</html>

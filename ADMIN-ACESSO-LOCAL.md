@@ -1,0 +1,1 @@
+Este projeto substituiu o login local pelo Supabase Auth. Para configurar a primeira conta administradora, publique a Edge Function `register-admin`, crie o secret `ADMIN_SETUP_TOKEN` e preencha `config.js` conforme o guia `SUPABASE-CONFIGURAR-ADM.md`.

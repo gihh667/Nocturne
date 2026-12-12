@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#100b1b">
+<meta name="robots" content="noindex,nofollow">
+  <title>Nocturne — Administração</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"><link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./admin.css">
+
+  
+
+
+
+
+</head>
+<body class="admin-body">
+  <header class="site-header admin-header">
+    <a class="brand" href="./index.html"><img src="./assets/mascote-navbar.png" alt="" class="brand-cat"><span class="brand-word">noc<span>turne</span></span></a>
+    <div class="admin-heading"><span class="admin-dot"></span> Painel de administração</div>
+    <div class="header-actions"><span id="adminSignedEmail" class="admin-signed-email" hidden></span><button class="admin-logout-button" id="adminLogoutButton" type="button" hidden><i class="fa-solid fa-arrow-right-from-bracket"></i><span>Sair</span></button><a class="admin-shortcut" href="./index.html" aria-label="Voltar ao site" title="Voltar ao site"><i class="fa-solid fa-house"></i></a></div>
+  </header>
+
+  <section class="admin-auth-gate" id="adminAuthGate" aria-labelledby="adminAuthTitle">
+    <div class="admin-auth-card">
+      <div class="admin-auth-brand"><span class="admin-auth-brand-icon"><i class="fa-solid fa-moon"></i></span><span><strong>NOCTURNE</strong><small>PAINEL PRIVADO</small></span></div>
+      <div class="auth-tabs" role="tablist" aria-label="Acesso administrativo">
+        <button class="auth-tab is-active" type="button" id="authTabLogin" role="tab" aria-selected="true">Entrar</button>
+        <button class="auth-tab" type="button" id="authTabSetup" role="tab" aria-selected="false">Ativar acesso</button>
+      </div>
+      <section id="authLoginPanel" class="admin-auth-panel">
+        <p class="eyebrow">ÁREA DA ADMINISTRADORA</p>
+        <h1 id="adminAuthTitle">Bem-vinda <em>de volta.</em></h1>
+        <p class="admin-auth-intro">Entre com seu Gmail e sua senha para acessar o painel de cadastro do Nocturne.</p>
+        <form id="adminLoginForm" class="admin-auth-form">
+          <label for="adminLoginEmail">Gmail / E-mail</label>
+          <input id="adminLoginEmail" name="email" type="email" autocomplete="username" placeholder="seunome@gmail.com" required>
+          <label for="adminLoginPassword">Senha</label>
+          <div class="admin-auth-password"><input id="adminLoginPassword" name="password" type="password" autocomplete="current-password" placeholder="Digite sua senha" required><button type="button" data-auth-password-toggle="adminLoginPassword" aria-label="Mostrar senha" aria-pressed="false">Mostrar</button></div>
+          <button class="button button-primary admin-auth-submit" id="adminLoginSubmit" type="submit"><i class="fa-solid fa-lock"></i> Entrar no painel</button>
+          <p class="admin-auth-message" id="adminLoginMessage" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+      <section id="authSetupPanel" class="admin-auth-panel" hidden>
+        <p class="eyebrow">PRIMEIRO ACESSO</p>
+        <h1>Crie seu <em>acesso.</em></h1>
+        <p class="admin-auth-intro">Cadastre até duas contas administradoras, cada uma com seu próprio Gmail e senha. O código de ativação fica guardado nos Secrets do Supabase; depois do segundo cadastro, o servidor bloqueia novas contas.</p>
+        <form id="adminSetupForm" class="admin-auth-form">
+          <label for="adminSetupName">Seu nome</label>
+          <input id="adminSetupName" name="name" type="text" autocomplete="name" maxlength="70" placeholder="Como quer ser chamada no painel" required>
+          <label for="adminSetupEmail">Gmail / E-mail</label>
+          <input id="adminSetupEmail" name="email" type="email" autocomplete="email" placeholder="seunome@gmail.com" required>
+          <label for="adminSetupPassword">Crie uma senha</label>
+          <div class="admin-auth-password"><input id="adminSetupPassword" name="password" type="password" autocomplete="new-password" minlength="10" placeholder="Mínimo de 10 caracteres" required><button type="button" data-auth-password-toggle="adminSetupPassword" aria-label="Mostrar senha" aria-pressed="false">Mostrar</button></div>
+          <label for="adminSetupConfirm">Repita a senha</label>
+          <div class="admin-auth-password"><input id="adminSetupConfirm" name="confirmPassword" type="password" autocomplete="new-password" minlength="10" placeholder="Confirme sua senha" required><button type="button" data-auth-password-toggle="adminSetupConfirm" aria-label="Mostrar senha" aria-pressed="false">Mostrar</button></div>
+          <label for="adminSetupCode">Código de ativação inicial</label>
+          <div class="admin-auth-password"><input id="adminSetupCode" name="setupCode" type="password" autocomplete="off" minlength="20" placeholder="Código salvo nos Secrets do Supabase" required><button type="button" data-auth-password-toggle="adminSetupCode" aria-label="Mostrar código" aria-pressed="false">Mostrar</button></div>
+          <button class="button button-primary admin-auth-submit" id="adminSetupSubmit" type="submit"><i class="fa-solid fa-user-shield"></i> Criar acesso administrativo</button>
+          <p class="admin-auth-message" id="adminSetupMessage" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+      <div class="admin-auth-local-note"><i class="fa-solid fa-shield-halved"></i><p><strong>Ativação protegida.</strong> O código é um segredo personalizado, separado das API Keys. Ele é validado no backend pelo Supabase e permite no máximo duas contas administradoras. Depois do segundo cadastro, novas ativações são bloqueadas.</p></div>
+    </div>
+  </section>
+
+  <main class="admin-layout" id="adminDashboard" hidden>
+    <aside class="admin-sidebar">
+      <div class="sidebar-label">GERENCIAMENTO</div>
+      <button class="sidebar-link active" data-tab="works"><i class="fa-solid fa-book"></i> Obras</button>
+      <button class="sidebar-link" data-tab="genres" id="genresTabButton"><i class="fa-solid fa-shapes"></i> Gêneros</button>
+      <button class="sidebar-link" data-tab="scans" id="scansTabButton"><i class="fa-solid fa-people-group"></i> Scans</button>
+      <button class="sidebar-link" data-tab="chapters" id="chaptersTabButton"><i class="fa-solid fa-file-image"></i> Capítulos</button>
+      <div class="sidebar-divider"></div>
+      <a class="sidebar-link" href="./index.html"><i class="fa-solid fa-arrow-left"></i> Voltar ao site</a>
+      <div class="sidebar-tip"><i class="fa-regular fa-lightbulb"></i><p>Cadastre suas obras e organize os gêneros. As alterações aparecem na página inicial.</p></div>
+    </aside>
+
+    <div class="admin-main">
+      <section class="admin-tab active" id="worksTab">
+        <div class="admin-page-heading"><div><div class="eyebrow">SEU CATÁLOGO</div><h1>Gerenciar <span>obras</span></h1><p>Adicione, edite ou remova obras da biblioteca.</p></div><button class="button button-primary" id="newWorkButton"><i class="fa-solid fa-plus"></i> Nova obra</button></div>
+        <div class="admin-stats">
+          <article class="stat-card"><span class="stat-icon"><i class="fa-solid fa-book-open"></i></span><div><strong id="statWorks">0</strong><span>Total de obras</span></div></article>
+          <article class="stat-card"><span class="stat-icon blue"><i class="fa-solid fa-rotate"></i></span><div><strong id="statOngoing">0</strong><span>Em andamento</span></div></article>
+          <article class="stat-card"><span class="stat-icon green"><i class="fa-solid fa-flag-checkered"></i></span><div><strong id="statCompleted">0</strong><span>Concluídas</span></div></article>
+          <article class="stat-card"><span class="stat-icon pink"><i class="fa-solid fa-shapes"></i></span><div><strong id="statGenres">0</strong><span>Gêneros</span></div></article>
+          <article class="stat-card"><span class="stat-icon blue"><i class="fa-solid fa-people-group"></i></span><div><strong id="statScans">0</strong><span>Scans</span></div></article>
+        </div>
+
+        <section class="admin-panel" id="workFormPanel">
+          <div class="panel-heading"><div><h2 id="workFormTitle">Cadastrar uma obra</h2><p>Preencha somente as informações que você deseja mostrar.</p></div><button class="icon-button" id="closeFormButton" aria-label="Fechar formulário"><i class="fa-solid fa-xmark"></i></button></div>
+          <div class="work-editor-layout">
+          <form id="workForm" class="admin-form">
+            <input type="hidden" id="workId">
+            <div class="form-grid">
+              <div class="admin-form-section field-full"><span>01</span><div><strong>Identificação da obra</strong><small>Nome, título alternativo e formato.</small></div></div>
+              <label class="field field-full"><span>Nome da obra <b>*</b></span><input id="workTitle" type="text" maxlength="100" placeholder="Digite o título" required></label>
+              <label class="field"><span>Título alternativo <small>(opcional)</small></span><input id="workAltTitle" type="text" maxlength="140" placeholder="Outro nome da obra"></label>
+              <label class="field"><span>Tipo de obra</span><select id="workType"><option value="">Não informado</option><option>Manhwa</option><option>Mangá</option><option>Manhua</option><option>Novel</option><option>Webtoon</option><option>Outro</option></select></label>
+              <label class="field"><span>Status</span><select id="workStatus"><option value="ongoing">Em andamento</option><option value="completed">Concluída</option></select></label>
+              <div class="admin-form-section field-full"><span>02</span><div><strong>Ficha técnica</strong><small>Créditos, classificação, scan e periodicidade.</small></div></div>
+              <label class="field"><span>Autor(es) <small>(opcional)</small></span><input id="workAuthor" type="text" maxlength="140" placeholder="Nome do autor"></label>
+              <label class="field"><span>Artista(s) <small>(opcional)</small></span><input id="workArtist" type="text" maxlength="140" placeholder="Nome do artista"></label>
+              <label class="field"><span>Ano de lançamento <small>(opcional)</small></span><input id="workYear" type="text" maxlength="12" placeholder="Ano"></label>
+              <label class="field"><span>Classificação <small>(opcional)</small></span><input id="workClassification" type="text" maxlength="40" placeholder="Classificação indicativa"></label>
+              <label class="field"><span>Scan / equipe <small>(opcional)</small></span><select id="workScan"><option value="">Sem scan selecionada</option></select></label>
+              <label class="field"><span>Informação de atualização <small>(opcional)</small></span><input id="workReleaseInfo" type="text" maxlength="140" placeholder="Ex.: atualiza aos sábados"></label>
+              <div class="admin-form-section field-full"><span>03</span><div><strong>Publicação e sinopse</strong><small>Atualizações, capítulo mais recente e apresentação.</small></div></div>
+              <label class="field"><span>Capítulo mais recente <small>(opcional)</small></span><input id="workLatest" type="text" maxlength="40" placeholder="Ex.: 12"></label>
+              <label class="field field-full"><span>Sinopse <small>(opcional)</small></span><textarea id="workSynopsis" rows="4" maxlength="1200" placeholder="Escreva a sinopse da obra..."></textarea></label>
+              <div class="field field-full"><span>Gêneros <small>(selecione os que você já cadastrou)</small></span><div class="genre-checkboxes" id="genreCheckboxes"><span class="field-hint">Você ainda não cadastrou gêneros. Adicione-os na aba Gêneros.</span></div></div>
+              <div class="admin-form-section field-full"><span>04</span><div><strong>Capa da obra</strong><small>Pré-visualize a imagem antes de salvar.</small></div></div>
+              <div class="field field-full"><span>Capa da obra <small>(opcional)</small></span><div class="cover-upload-area"><div class="cover-preview" id="coverPreview"><i class="fa-regular fa-image"></i><span>Prévia da capa</span></div><div class="upload-copy"><label class="button button-outline upload-button" for="workCover"><i class="fa-solid fa-upload"></i> Escolher imagem</label><input id="workCover" type="file" accept="image/png,image/jpeg,image/webp,image/avif" hidden><p>Arraste a imagem para esta área ou escolha um arquivo. PNG, JPG ou WebP. A imagem é ajustada para caber no card.</p><button type="button" class="text-button danger-text" id="removeCoverButton" hidden>Remover capa</button></div></div></div>
+              <label class="check-field field-full" id="updateTodayWrap" hidden><input type="checkbox" id="markUpdatedToday"><span>Marcar esta obra como atualizada hoje</span></label>
+            </div>
+            <div class="form-actions"><button type="button" class="button button-outline" id="cancelWorkButton">Cancelar</button><button type="submit" class="button button-primary" id="saveWorkButton"><i class="fa-solid fa-check"></i> Cadastrar obra</button></div>
+          </form>
+            <aside class="work-live-preview" aria-label="Prévia da ficha pública da obra">
+              <div class="live-preview-heading"><div><span class="eyebrow">PRÉVIA AO VIVO</span><h3>Como a obra vai aparecer</h3></div><span class="preview-live-dot"><i></i> Atualizando</span></div>
+              <div class="live-preview-top">
+                <div class="live-preview-cover" id="livePreviewCover"><i class="fa-regular fa-image"></i><span>Sem capa</span></div>
+                <div class="live-preview-title-area">
+                  <div class="live-preview-badges"><span id="livePreviewType">Tipo não informado</span><span id="livePreviewStatus">Em andamento</span></div>
+                  <h2 id="livePreviewTitle">Título da obra</h2>
+                  <p id="livePreviewAlt">O título aparecerá aqui.</p>
+                  <div class="live-preview-classification" id="livePreviewClassification">Classificação não informada</div>
+                </div>
+              </div>
+              <div class="live-preview-facts">
+                <div><small>AUTOR(ES)</small><strong id="livePreviewAuthor">Não informado</strong></div>
+                <div><small>ARTISTA(S)</small><strong id="livePreviewArtist">Não informado</strong></div>
+                <div><small>LANÇAMENTO</small><strong id="livePreviewYear">Não informado</strong></div>
+                <div><small>SCAN</small><strong id="livePreviewScan">Não informada</strong></div>
+                <div class="live-preview-release"><small>INFORMAÇÃO</small><strong id="livePreviewRelease">Não informada</strong></div>
+                <div><small>ÚLTIMO CAPÍTULO</small><strong id="livePreviewChapter">Não informado</strong></div>
+              </div>
+              <div class="live-preview-genres"><h4>Gêneros</h4><div id="livePreviewGenres"><span class="preview-muted">Nenhum gênero selecionado</span></div></div>
+              <div class="live-preview-synopsis"><h4>Sinopse</h4><p id="livePreviewSynopsis">A sinopse que você escrever será exibida nesta área.</p></div>
+              <p class="live-preview-note"><i class="fa-solid fa-circle-info"></i> Prévia ilustrativa. A página pública usa o mesmo conteúdo depois que você salvar.</p>
+            </aside>
+          </div>
+        </section>
+
+        <section class="admin-panel list-panel">
+          <div class="panel-heading list-heading"><div><h2>Obras cadastradas</h2><p>Pesquise e filtre antes de editar.</p></div></div>
+          <div class="admin-list-controls">
+            <label class="admin-search"><i class="fa-solid fa-magnifying-glass"></i><input id="adminSearch" type="search" placeholder="Buscar título, gênero ou scan"></label>
+            <label class="admin-filter"><span>Status</span><select id="adminStatusFilter"><option value="all">Todos</option><option value="ongoing">Em andamento</option><option value="completed">Concluídas</option></select></label>
+            <label class="admin-filter"><span>Scan</span><select id="adminScanFilter"><option value="all">Todas</option></select></label>
+          </div>
+          <div class="admin-work-list" id="adminWorkList"></div>
+          <div class="admin-empty" id="adminWorkEmpty"><i class="fa-regular fa-folder-open"></i><h3>Nenhuma obra cadastrada</h3><p>Use o botão “Nova obra” para adicionar a primeira.</p></div>
+        </section>
+      </section>
+
+      <section class="admin-tab" id="genresTab">
+        <div class="admin-page-heading"><div><div class="eyebrow">ORGANIZE AS CATEGORIAS</div><h1>Gerenciar <span>gêneros</span></h1><p>Os gêneros cadastrados aparecerão na página inicial e no formulário das obras.</p></div></div>
+        <section class="admin-panel genre-manager-panel">
+          <div class="panel-heading"><div><h2>Adicionar gênero</h2><p>Crie as categorias que deseja usar no catálogo.</p></div></div>
+          <form id="genreForm" class="genre-add-form"><label class="field"><span>Nome do gênero</span><input type="text" id="genreName" maxlength="35" placeholder="Ex.: Fantasia" required></label><button class="button button-primary" type="submit"><i class="fa-solid fa-plus"></i> Adicionar</button></form>
+        </section>
+        <section class="admin-panel"><div class="panel-heading"><div><h2>Seus gêneros</h2><p id="genreManagerCount">0 categorias</p></div></div><div class="genre-manager-list" id="genreManagerList"></div><div class="admin-empty" id="genreManagerEmpty"><i class="fa-solid fa-shapes"></i><h3>Nenhum gênero cadastrado</h3><p>Adicione suas categorias acima. Você poderá atribuí-las às obras depois.</p></div></section>
+      </section>
+
+
+      <section class="admin-tab" id="scansTab">
+        <div class="admin-page-heading"><div><div class="eyebrow">EQUIPES DO CATÁLOGO</div><h1>Gerenciar <span>scans</span></h1><p>Cadastre os nomes das equipes uma única vez e selecione a scan ao adicionar cada obra.</p></div></div>
+        <section class="admin-panel genre-manager-panel">
+          <div class="panel-heading"><div><h2>Adicionar scan</h2><p>Os nomes cadastrados também serão usados nos filtros da página pública Scans.</p></div></div>
+          <form id="scanForm" class="genre-add-form"><label class="scan-logo-drop" id="scanLogoDrop" for="scanLogoInput" title="Arraste a foto da scan aqui ou clique"><span id="scanLogoPreview"><i class="fa-regular fa-image"></i></span><small>Foto da scan<br>(opcional)</small></label><input type="file" id="scanLogoInput" accept="image/*" hidden><label class="field"><span>Nome da scan</span><input type="text" id="scanName" maxlength="100" placeholder="Ex.: Equipe de tradução" required></label><button class="button button-primary" type="submit"><i class="fa-solid fa-plus"></i> Adicionar</button></form>
+        </section>
+        <section class="admin-panel"><div class="panel-heading"><div><h2>Suas scans</h2><p id="scanManagerCount">0 scans</p></div></div><div class="genre-manager-list" id="scanManagerList"></div><div class="admin-empty" id="scanManagerEmpty"><i class="fa-solid fa-people-group"></i><h3>Nenhuma scan cadastrada</h3><p>Adicione suas equipes acima para usá-las nas obras.</p></div></section>
+      </section>
+      <section class="admin-tab" id="chaptersTab"></section>
+      <section class="storage-notice" id="catalogCloudNotice"><i class="fa-solid fa-cloud-arrow-up"></i><p><strong>Catálogo compartilhado:</strong> <span id="catalogCloudStatus" role="status" aria-live="polite">Conectando ao Supabase e verificando os dados…</span> Exporte backups regularmente.</p><button type="button" class="catalog-cloud-action" id="migrateCatalogButton" hidden><i class="fa-solid fa-cloud-arrow-up"></i> Migrar catálogo deste navegador</button></section>
+      <div class="backup-actions"><button class="text-button" id="exportBackup"><i class="fa-solid fa-download"></i> Exportar backup</button><label class="text-button import-label" for="importBackup"><i class="fa-solid fa-upload"></i> Importar backup</label><input type="file" id="importBackup" accept="application/json,.json" hidden></div>
+    </div>
+  </main>
+
+  <dialog class="admin-rename-dialog" id="renameDialog" aria-labelledby="renameDialogTitle">
+    <form id="renameForm" method="dialog" class="rename-dialog-card">
+      <div class="rename-dialog-icon"><i class="fa-solid fa-pen-to-square"></i></div>
+      <h2 id="renameDialogTitle">Editar nome</h2>
+      <p id="renameDialogDescription">Altere o nome e salve para atualizar o catálogo.</p>
+      <label class="field"><span id="renameInputLabel">Nome</span><input type="text" id="renameInput" maxlength="100" required></label>
+      <div class="form-actions"><button type="button" class="button button-outline" id="cancelRenameButton">Cancelar</button><button type="submit" class="button button-primary">Salvar alteração</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./config.js"></script><script src="./admin-auth.js"></script><script src="./store.js"></script><script src="./catalog-cloud.js"></script><script src="./admin.js"></script><script src="./chapters.js"></script><script src="./admin-chapters.js"></script>
+</body>
+</html>

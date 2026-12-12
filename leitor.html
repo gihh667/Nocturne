@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#100b1b">
+<meta name="robots" content="noindex,nofollow"><title>Leitor — Nocturne</title><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"><link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./leitor.css">
+  
+</head>
+<body><header class="site-header site-header-v2">
+  <a class="brand" href="./index.html" aria-label="Nocturne - início">
+    <img src="./assets/mascote-navbar.png" alt="" class="brand-cat">
+    <span class="brand-word"><span class="brand-first">n</span>octurne</span>
+  </a>
+  <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
+    <a class="nav-link " href="./index.html">Início</a>
+    <a class="nav-link " href="./biblioteca.html">Biblioteca</a>
+    <a class="nav-link " href="./scans.html">Scans</a>
+    <a class="nav-link " href="./concluidas.html">Concluídas</a>
+    <button class="nav-link nav-menu-button" id="genresToggle" type="button" aria-expanded="false" aria-controls="genreMega">Gêneros <i class="fa-solid fa-chevron-down"></i></button>
+  </nav>
+  <div class="header-actions">
+    <label class="header-search"><i class="fa-solid fa-magnifying-glass"></i><input id="globalSearchInput" type="search" placeholder="Buscar obra..." autocomplete="off" aria-label="Buscar obras"><kbd>↵</kbd></label>
+  </div>
+</header>
+<div class="genre-mega-overlay" id="genreMega" hidden>
+  <div class="genre-mega-panel" role="dialog" aria-label="Navegar por gêneros">
+    <section class="mega-browse">
+      <h2>NAVEGAR</h2>
+      <a href="./biblioteca.html">Todas as obras</a>
+      <a href="./index.html#atualizadas">Últimas atualizações</a>
+      <a href="./index.html#adicionadas">Adicionadas recentemente</a>
+      <a href="./scans.html">Scans</a>
+      <a href="./concluidas.html">Concluídas</a>
+    </section>
+    <section class="mega-categories">
+      <div class="mega-heading"><h2>GÊNEROS</h2><button type="button" id="closeGenres" aria-label="Fechar gêneros"><i class="fa-solid fa-xmark"></i></button></div>
+      <div class="mega-genre-grid" id="megaGenreGrid"></div>
+      <p class="mega-empty" id="megaGenreEmpty" hidden>Os gêneros que você cadastrar no painel aparecerão aqui.</p>
+    </section>
+  </div>
+</div><main class="reader-empty-shell"><div class="reader-empty-card"><span><i class="fa-solid fa-book-open"></i></span><div class="eyebrow">LEITOR NOCTURNE</div><h1>Capítulo ainda não disponível</h1><p>Esta área está preparada para receber os capítulos que você adicionar futuramente. Nenhuma página de exemplo ou história inventada foi colocada aqui.</p><a class="button button-primary" href="./index.html">Voltar à biblioteca</a></div></main><script src="./config.js"></script><script src="./store.js"></script><script src="./catalog-cloud.js"></script><script src="./chapters.js"></script><script src="./leitor.js"></script></body></html>

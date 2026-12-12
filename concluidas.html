@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#100b1b">
+  <meta name="description" content="Nocturne — biblioteca de manhwas, mangás e novels organizada por você.">
+  <title>Concluídas — Nocturne</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="directory-body">
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="site-header site-header-v2">
+  <a class="brand" href="./index.html" aria-label="Nocturne - início">
+    <img src="./assets/mascote-navbar.png" alt="" class="brand-cat">
+    <span class="brand-word"><span class="brand-first">n</span>octurne</span>
+  </a>
+  <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
+    <a class="nav-link " href="./index.html">Início</a>
+    <a class="nav-link " href="./biblioteca.html">Biblioteca</a>
+    <a class="nav-link " href="./scans.html">Scans</a>
+    <a class="nav-link active" href="./concluidas.html">Concluídas</a>
+    <button class="nav-link nav-menu-button" id="genresToggle" type="button" aria-expanded="false" aria-controls="genreMega" aria-haspopup="true">Gêneros <i class="fa-solid fa-chevron-down"></i></button>
+  </nav>
+  <div class="header-actions">
+    <label class="header-search"><i class="fa-solid fa-magnifying-glass"></i><input id="globalSearchInput" type="search" placeholder="Buscar obra..." autocomplete="off" aria-label="Buscar obras"><kbd>↵</kbd></label>
+  </div>
+</header>
+<div class="genre-mega-overlay" id="genreMega" hidden>
+  <div class="genre-mega-panel" role="dialog" aria-label="Navegar por gêneros">
+    <section class="mega-browse">
+      <h2>NAVEGAR</h2>
+      <a href="./biblioteca.html">Todas as obras</a>
+      <a href="./index.html#atualizadas">Últimas atualizações</a>
+      <a href="./index.html#adicionadas">Adicionadas recentemente</a>
+      <a href="./scans.html">Scans</a>
+      <a href="./concluidas.html">Concluídas</a>
+    </section>
+    <section class="mega-categories">
+      <div class="mega-heading"><h2>GÊNEROS</h2><button type="button" id="closeGenres" aria-label="Fechar gêneros"><i class="fa-solid fa-xmark"></i></button></div>
+      <div class="mega-genre-grid" id="megaGenreGrid"></div>
+      <p class="mega-empty" id="megaGenreEmpty" hidden>Os gêneros que você cadastrar no painel aparecerão aqui.</p>
+    </section>
+  </div>
+</div>
+  <main class="directory-main section-shell">
+    <div class="directory-breadcrumb"><a href="./index.html">Início</a><i class="fa-solid fa-chevron-right"></i><span>Concluídas</span></div>
+    <section class="directory-heading"><div class="eyebrow"><span></span> HISTÓRIAS FINALIZADAS</div><h1>Obras <em>concluídas.</em></h1><p>Aqui aparecem somente as obras que você marcar como concluídas no painel de administração.</p></section>
+    <section class="directory-results"><div class="directory-controls simple-controls"><label class="directory-search"><i class="fa-solid fa-magnifying-glass"></i><input id="completedSearch" type="search" placeholder="Buscar entre as obras concluídas..."></label><label class="select-control"><span>Ordem</span><select id="completedSort"><option value="recent">Adicionadas recentemente</option><option value="az">A–Z</option><option value="za">Z–A</option><option value="updated">Atualizadas recentemente</option></select></label></div><div class="directory-results-heading"><h2>Concluídas <span id="completedCount">0</span></h2></div><div class="work-grid" id="completedGrid"></div><div class="empty-state" id="completedEmpty"><span class="empty-icon"><i class="fa-solid fa-flag-checkered"></i></span><h3>Nenhuma obra concluída</h3><p>Quando você marcar uma obra como concluída no ADM, ela aparecerá somente nesta página.</p></div></section>
+  </main>
+  <footer class="site-footer"><a class="footer-brand" href="./index.html">NOCTURNE</a><span>Seu espaço para organizar histórias e leituras.</span><a href="./biblioteca.html">Explorar biblioteca <i class="fa-solid fa-arrow-right"></i></a></footer><div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./config.js"></script><script src="./store.js"></script><script src="./catalog-cloud.js"></script><script src="./navigation.js"></script><script src="./catalog-common.js"></script><script src="./concluidas.js"></script>
+</body></html>
