@@ -17,6 +17,29 @@
 
 
 /* NOCTURNE NAVIGATION V2 — independent catalogue pages + mega genre menu */
+.floco-neve {
+  position: fixed;
+  top: -15px; /* Começa bem no topo, na altura do menu */
+  color: #ffffff;
+  pointer-events: none;
+  z-index: 9999;
+  user-select: none;
+  animation: cairTopoAteMeio linear forwards;
+}
+
+@keyframes cairTopoAteMeio {
+  0% {
+    transform: translateY(0);
+    opacity: 0.9; /* Já começa bem visível no topo/menu */
+  }
+  65% {
+    opacity: 0.9; /* Continua totalmente visível enquanto desce */
+  }
+  100% {
+    transform: translateY(50vh); /* Chega exatamente no meio da tela */
+    opacity: 0; /* Vai sumindo suavemente (fade) até zerar no meio */
+  }
+}
 .site-header-v2{grid-template-columns:minmax(205px,255px) minmax(430px,1fr) minmax(220px,285px);gap:16px;overflow:visible}
 .site-header-v2 .brand{overflow:visible}
 .site-header-v2 .brand-cat{width:158px;height:120px;left:-18px;bottom:-22px;object-position:center bottom;z-index:3;filter:drop-shadow(0 7px 10px #0009)}
