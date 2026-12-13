@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const STORAGE_KEY = 'nocturne_catalog_v1';
-  const EMPTY_STATE = { works: [], genres: [], scans: [] };
+  const EMPTY_STATE = { works: [], genres: [], scans: [], scanLogos: {} };
   const asText = (value, max = 2000) => String(value ?? '').trim().slice(0, max);
   const uniqueNames = values => [...new Map(values.map(v => asText(v)).filter(Boolean).map(name => [name.toLocaleLowerCase('pt-BR'), name])).values()];
 
@@ -15,7 +15,7 @@
         title: asText(w.title, 100),
         altTitle: asText(w.altTitle, 140),
         type: asText(w.type, 40),
-        status: ['completed', 'hiatus'].includes(w.status) ? w.status : 'ongoing',
+        status: w.status === 'completed' ? 'completed' : 'ongoing',
         author: asText(w.author, 140),
         artist: asText(w.artist, 140),
         year: asText(w.year, 12),
@@ -32,7 +32,9 @@
     const genres = uniqueNames(Array.isArray(data.genres) ? data.genres : []);
     // Migra automaticamente as scans antigas que antes eram somente texto livre nas obras.
     const scans = uniqueNames([...(Array.isArray(data.scans) ? data.scans : []), ...works.map(w => w.scan || '')]);
-    return { works, genres, scans };
+    const scanLogos = {};
+    scans.forEach(name => { const v = data.scanLogos && data.scanLogos[name]; if (typeof v === 'string' && (v.startsWith('data:image/') || /^https:\/\//i.test(v))) scanLogos[name] = v; });
+    return { works, genres, scans, scanLogos };
   }
 
   function read() {
@@ -56,7 +58,7 @@
       }
       throw error;
     }
-    window.dispatchEvent(new CustomEvent('nocturne:changed', { detail: clean }));
+    window.dispatchEvent(new CustomEvent('nocturne:changed', { detail: { ...clean, source: 'local' } }));
     return clean;
   }
 
@@ -83,5 +85,12 @@
     } catch { return { bytes: 0, kilobytes: 0 }; }
   }
 
-  window.NocturneStore = { read, write, normalize, dateKey, todayKey, formatDate, uid, storageUsage, storageKey: STORAGE_KEY };
+  function replaceFromCloud(data) {
+    const clean = normalize(data);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(clean));
+    window.dispatchEvent(new CustomEvent('nocturne:changed', { detail: { ...clean, source: 'cloud' } }));
+    return clean;
+  }
+
+  window.NocturneStore = { read, write, replaceFromCloud, normalize, dateKey, todayKey, formatDate, uid, storageUsage, storageKey: STORAGE_KEY, ready: Promise.resolve() };
 })();
