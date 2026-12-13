@@ -18,6 +18,9 @@
   const supabaseUrl = String(config.supabaseUrl || '').trim().replace(/\/$/, '');
   const publishableKey = String(config.publishableKey || '').trim();
   let supabase = null;
+  let resolveAuthReady;
+  const authReady = new Promise(resolve => { resolveAuthReady = resolve; });
+  window.NocturneAuth = { client: () => supabase, ready: authReady };
 
   if (!gate || !dashboard || !loginForm || !setupForm) return;
 
@@ -84,6 +87,7 @@
 
     try {
       if (!supabaseUrl || !publishableKey || publishableKey.includes('COLE_SUA_')) {
+        resolveAuthReady(null);
         showGate('login', 'Configure o Project URL e a Publishable Key em config.js para ativar o login pelo Supabase.', 'error');
         return;
       }
@@ -91,7 +95,7 @@
       supabase = createClient(supabaseUrl, publishableKey, {
         auth: { autoRefreshToken: true, persistSession: true, detectSessionInUrl: true }
       });
-      window.NocturneAuth = { client: () => supabase };
+      resolveAuthReady(supabase);
       const { data: { session }, error } = await supabase.auth.getSession();
       if (error) throw error;
       if (session) {
@@ -106,6 +110,7 @@
       }
       showGate('login');
     } catch (error) {
+      resolveAuthReady(null);
       showGate('login', error.message || 'Não foi possível iniciar a autenticação.', 'error');
     }
   }
