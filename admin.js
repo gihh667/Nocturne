@@ -47,7 +47,7 @@
     previewText('livePreviewTitle', title, 'Título da obra');
     previewText('livePreviewAlt', alt, 'O título alternativo aparecerá aqui.');
     previewText('livePreviewType', type, 'Tipo não informado');
-    previewText('livePreviewStatus', status === 'completed' ? 'Concluída' : 'Em andamento');
+    previewText('livePreviewStatus', status === 'completed' ? 'Concluída' : status === 'hiatus' ? 'Hiatus' : 'Em andamento');
     previewText('livePreviewClassification', classification, 'Classificação não informada');
     previewText('livePreviewAuthor', author);
     previewText('livePreviewArtist', artist);
@@ -106,7 +106,7 @@
   function renderStats() {
     const state = data();
     $('#statWorks').textContent = state.works.length;
-    $('#statOngoing').textContent = state.works.filter(w => w.status !== 'completed').length;
+    $('#statOngoing').textContent = state.works.filter(w => w.status === 'ongoing').length;
     $('#statCompleted').textContent = state.works.filter(w => w.status === 'completed').length;
     $('#statGenres').textContent = state.genres.length;
     $('#statScans').textContent = state.scans.length;
@@ -125,7 +125,7 @@
     }).sort((a, b) => new Date(b.updatedAt || b.createdAt || 0) - new Date(a.updatedAt || a.createdAt || 0));
     $('#adminWorkList').innerHTML = list.map(work => `<article class="admin-work-item">
       <div class="admin-work-cover">${work.cover ? `<img src="${escapeHTML(work.cover)}" alt="Capa de ${escapeHTML(work.title)}" loading="lazy">` : '<i class="fa-solid fa-book-open"></i>'}</div>
-      <div class="admin-work-info"><strong>${escapeHTML(work.title)}</strong>${work.altTitle ? `<span>${escapeHTML(work.altTitle)}</span>` : ''}<small>${work.status === 'completed' ? 'Concluída' : 'Em andamento'}${work.type ? ` · ${escapeHTML(work.type)}` : ''}${work.scan ? ` · ${escapeHTML(work.scan)}` : ''}${work.latestChapter ? ` · Cap. ${escapeHTML(work.latestChapter)}` : ''}</small></div>
+      <div class="admin-work-info"><strong>${escapeHTML(work.title)}</strong>${work.altTitle ? `<span>${escapeHTML(work.altTitle)}</span>` : ''}<small>${work.status === 'completed' ? 'Concluída' : work.status === 'hiatus' ? 'Hiatus' : 'Em andamento'}${work.type ? ` · ${escapeHTML(work.type)}` : ''}${work.scan ? ` · ${escapeHTML(work.scan)}` : ''}${work.latestChapter ? ` · Cap. ${escapeHTML(work.latestChapter)}` : ''}</small></div>
       <div class="admin-work-date">Atualizada<br><strong>${escapeHTML(store.formatDate(work.updatedAt))}</strong></div>
       <div class="admin-work-actions"><button type="button" class="icon-button edit-work" data-edit-work="${escapeHTML(work.id)}" title="Editar obra" aria-label="Editar ${escapeHTML(work.title)}"><i class="fa-solid fa-pen"></i></button><button type="button" class="icon-button delete-icon" data-delete-work="${escapeHTML(work.id)}" title="Excluir obra" aria-label="Excluir ${escapeHTML(work.title)}"><i class="fa-regular fa-trash-can"></i></button></div>
     </article>`).join('');

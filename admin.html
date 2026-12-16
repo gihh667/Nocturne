@@ -94,7 +94,7 @@
               <label class="field field-full"><span>Nome da obra <b>*</b></span><input id="workTitle" type="text" maxlength="100" placeholder="Digite o título" required></label>
               <label class="field"><span>Título alternativo <small>(opcional)</small></span><input id="workAltTitle" type="text" maxlength="140" placeholder="Outro nome da obra"></label>
               <label class="field"><span>Tipo de obra</span><select id="workType"><option value="">Não informado</option><option>Manhwa</option><option>Mangá</option><option>Manhua</option><option>Novel</option><option>Webtoon</option><option>Outro</option></select></label>
-              <label class="field"><span>Status</span><select id="workStatus"><option value="ongoing">Em andamento</option><option value="completed">Concluída</option></select></label>
+              <label class="field"><span>Status</span><select id="workStatus"><option value="ongoing">Em andamento</option><option value="completed">Concluída</option><option value="hiatus">Hiatus</option></select></label>
               <div class="admin-form-section field-full"><span>02</span><div><strong>Ficha técnica</strong><small>Créditos, classificação, scan e periodicidade.</small></div></div>
               <label class="field"><span>Autor(es) <small>(opcional)</small></span><input id="workAuthor" type="text" maxlength="140" placeholder="Nome do autor"></label>
               <label class="field"><span>Artista(s) <small>(opcional)</small></span><input id="workArtist" type="text" maxlength="140" placeholder="Nome do artista"></label>
@@ -142,7 +142,7 @@
           <div class="panel-heading list-heading"><div><h2>Obras cadastradas</h2><p>Pesquise e filtre antes de editar.</p></div></div>
           <div class="admin-list-controls">
             <label class="admin-search"><i class="fa-solid fa-magnifying-glass"></i><input id="adminSearch" type="search" placeholder="Buscar título, gênero ou scan"></label>
-            <label class="admin-filter"><span>Status</span><select id="adminStatusFilter"><option value="all">Todos</option><option value="ongoing">Em andamento</option><option value="completed">Concluídas</option></select></label>
+            <label class="admin-filter"><span>Status</span><select id="adminStatusFilter"><option value="all">Todos</option><option value="ongoing">Em andamento</option><option value="completed">Concluídas</option><option value="hiatus">Hiatus</option></select></label>
             <label class="admin-filter"><span>Scan</span><select id="adminScanFilter"><option value="all">Todas</option></select></label>
           </div>
           <div class="admin-work-list" id="adminWorkList"></div>

@@ -15,7 +15,7 @@
         title: asText(w.title, 100),
         altTitle: asText(w.altTitle, 140),
         type: asText(w.type, 40),
-        status: w.status === 'completed' ? 'completed' : 'ongoing',
+        status: ['ongoing', 'completed', 'hiatus'].includes(w.status) ? w.status : 'ongoing',
         author: asText(w.author, 140),
         artist: asText(w.artist, 140),
         year: asText(w.year, 12),
